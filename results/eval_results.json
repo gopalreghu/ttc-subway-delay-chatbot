@@ -1,0 +1,1989 @@
+{
+  "summary": {
+    "model": "qwen2.5-coder:7b",
+    "n_questions": 50,
+    "run_at": "2026-12-08 10:32 UTC",
+    "conditions": {
+      "baseline": {
+        "correct": 15,
+        "accuracy_pct": 30.0,
+        "sql_errors": 0,
+        "by_category": {
+          "basic": {
+            "correct": 9,
+            "n": 10
+          },
+          "glossary": {
+            "correct": 5,
+            "n": 15
+          },
+          "time": {
+            "correct": 1,
+            "n": 10
+          },
+          "value_mapping": {
+            "correct": 0,
+            "n": 15
+          }
+        }
+      },
+      "glossary": {
+        "correct": 31,
+        "accuracy_pct": 62.0,
+        "sql_errors": 0,
+        "by_category": {
+          "basic": {
+            "correct": 10,
+            "n": 10
+          },
+          "glossary": {
+            "correct": 10,
+            "n": 15
+          },
+          "time": {
+            "correct": 5,
+            "n": 10
+          },
+          "value_mapping": {
+            "correct": 6,
+            "n": 15
+          }
+        }
+      }
+    },
+    "paired": {
+      "baseline_only_correct": 0,
+      "glossary_only_correct": 16,
+      "mcnemar_exact_p": 3.05e-05
+    },
+    "forecast": {
+      "baseline": {
+        "correct": 9,
+        "n": 10
+      },
+      "glossary": {
+        "correct": 9,
+        "n": 10
+      }
+    }
+  },
+  "questions": {
+    "b01": {
+      "question": "How many incidents are in the data?",
+      "category": "basic",
+      "baseline": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            191104
+          ]
+        ],
+        "seconds": 3.97
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            191104
+          ]
+        ],
+        "seconds": 3.69
+      }
+    },
+    "b02": {
+      "question": "How many incidents were logged in 2024?",
+      "category": "basic",
+      "baseline": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2024;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            26467
+          ]
+        ],
+        "seconds": 4.38
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2024;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            26467
+          ]
+        ],
+        "seconds": 4.75
+      }
+    },
+    "b03": {
+      "question": "What is the longest single delay in minutes?",
+      "category": "basic",
+      "baseline": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT MAX(min_delay) AS longest_delay FROM delays;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            900
+          ]
+        ],
+        "seconds": 4.33
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT MAX(min_delay) AS longest_delay FROM delays;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            900
+          ]
+        ],
+        "seconds": 4.36
+      }
+    },
+    "b04": {
+      "question": "How many distinct delay codes appear in the data?",
+      "category": "basic",
+      "baseline": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(DISTINCT code) FROM delays;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            223
+          ]
+        ],
+        "seconds": 4.12
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(DISTINCT code) FROM delays;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            223
+          ]
+        ],
+        "seconds": 4.22
+      }
+    },
+    "b05": {
+      "question": "How many incidents were logged on Mondays?",
+      "category": "basic",
+      "baseline": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE day_of_week = 'Monday';",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            28671
+          ]
+        ],
+        "seconds": 4.45
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE day_of_week = 'Monday';",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            28671
+          ]
+        ],
+        "seconds": 4.64
+      }
+    },
+    "b06": {
+      "question": "How many incidents involved northbound trains?",
+      "category": "basic",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE bound = 'Northbound';",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 4.59
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE bound = 'N';",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            33473
+          ]
+        ],
+        "seconds": 4.38
+      }
+    },
+    "b07": {
+      "question": "What is the latest date in the data?",
+      "category": "basic",
+      "baseline": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT MAX(date) AS latest_date FROM delays;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            "2026-10-31"
+          ]
+        ],
+        "seconds": 4.2
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT MAX(date) FROM delays;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            "2026-10-31"
+          ]
+        ],
+        "seconds": 4.0
+      }
+    },
+    "b08": {
+      "question": "How many different stations are in the stations table?",
+      "category": "basic",
+      "baseline": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(DISTINCT station) FROM stations;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            75
+          ]
+        ],
+        "seconds": 4.33
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(DISTINCT station) FROM stations;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            75
+          ]
+        ],
+        "seconds": 4.11
+      }
+    },
+    "b09": {
+      "question": "Which day of the week has the most incidents?",
+      "category": "basic",
+      "baseline": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT day_of_week FROM delays GROUP BY day_of_week ORDER BY COUNT(*) DESC LIMIT 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            "Thursday"
+          ]
+        ],
+        "seconds": 5.47
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT day_of_week FROM delays GROUP BY day_of_week ORDER BY COUNT(*) DESC LIMIT 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            "Thursday"
+          ]
+        ],
+        "seconds": 5.66
+      }
+    },
+    "b10": {
+      "question": "How many incidents started in the 8 a.m. hour (8:00-8:59)?",
+      "category": "basic",
+      "baseline": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE hour = 8;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            10902
+          ]
+        ],
+        "seconds": 4.3
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE hour = 8;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            10902
+          ]
+        ],
+        "seconds": 4.75
+      }
+    },
+    "g01": {
+      "question": "How many delays were there in 2025?",
+      "category": "glossary",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2025;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            25737
+          ]
+        ],
+        "seconds": 4.78
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2025 AND is_delay = 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            9095
+          ]
+        ],
+        "seconds": 5.73
+      }
+    },
+    "g02": {
+      "question": "How many minutes of delay did the subway have in 2024?",
+      "category": "glossary",
+      "baseline": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT SUM(min_delay) AS total_delay_minutes\nFROM delays\nWHERE year = 2024;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            74274
+          ]
+        ],
+        "seconds": 5.38
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT SUM(min_delay) AS total_delay_minutes FROM delays WHERE year = 2024;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            74274
+          ]
+        ],
+        "seconds": 5.69
+      }
+    },
+    "g03": {
+      "question": "What was the average length of a delay in 2025, in minutes?",
+      "category": "glossary",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT AVG(min_delay) AS average_delay\nFROM delays\nWHERE year = 2025;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            2.749660022535649
+          ]
+        ],
+        "seconds": 5.69
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT AVG(min_delay) AS average_delay_minutes\nFROM delays\nWHERE year = 2025 AND is_delay = 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            7.780978559648158
+          ]
+        ],
+        "seconds": 7.2
+      }
+    },
+    "g04": {
+      "question": "What percentage of incidents in 2025 caused no delay?",
+      "category": "glossary",
+      "baseline": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT CAST(SUM(CASE WHEN is_delay = 0 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM delays WHERE year = 2025;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            64.66177099118
+          ]
+        ],
+        "seconds": 7.52
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT CAST(SUM(CASE WHEN min_delay = 0 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM delays WHERE year = 2025",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            64.66177099118
+          ]
+        ],
+        "seconds": 7.98
+      }
+    },
+    "g05": {
+      "question": "Which station was the worst for delays in 2025?",
+      "category": "glossary",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT station, AVG(min_delay) AS avg_delay\nFROM delays\nWHERE year = 2025\nGROUP BY station\nORDER BY avg_delay DESC\nLIMIT 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            "YORKDALE",
+            6.742105263157895
+          ]
+        ],
+        "seconds": 8.02
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT station, SUM(min_delay) AS total_delay\nFROM delays\nWHERE year = 2025\nGROUP BY station\nORDER BY total_delay DESC\nLIMIT 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            "BLOOR-YONGE",
+            3118
+          ]
+        ],
+        "seconds": 8.38
+      }
+    },
+    "g06": {
+      "question": "How many delays happened during rush hour in 2025?",
+      "category": "glossary",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2025 AND hour BETWEEN 7 AND 9 OR hour BETWEEN 17 AND 19;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            33734
+          ]
+        ],
+        "seconds": 6.38
+      },
+      "glossary": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2025 AND is_weekend = 0 AND hour BETWEEN 7 AND 18;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            11128
+          ]
+        ],
+        "seconds": 6.81
+      }
+    },
+    "g07": {
+      "question": "How many delays were there on weekends in 2024?",
+      "category": "glossary",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2024 AND is_weekend = 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            6432
+          ]
+        ],
+        "seconds": 5.44
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2024 AND is_weekend = 1 AND is_delay = 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            2174
+          ]
+        ],
+        "seconds": 6.5
+      }
+    },
+    "g08": {
+      "question": "How many delays were caused by disorderly patrons in 2025?",
+      "category": "glossary",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE cause = 'Disorderly patrons' AND year = 2025;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 5.58
+      },
+      "glossary": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE cause = 'disorderly, assault or police' AND year = 2025;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            5985
+          ]
+        ],
+        "seconds": 6.3
+      }
+    },
+    "g09": {
+      "question": "How many delays in 2025 were medical emergencies?",
+      "category": "glossary",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2025 AND cause = 'Medical Emergency';",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 5.23
+      },
+      "glossary": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2025 AND cause = 'passenger injured or ill';",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            5820
+          ]
+        ],
+        "seconds": 5.97
+      }
+    },
+    "g10": {
+      "question": "How many minutes of delay did people on the tracks cause in 2024?",
+      "category": "glossary",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT SUM(min_delay) AS total_delay_minutes\nFROM delays\nWHERE year = 2024;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            74274
+          ]
+        ],
+        "seconds": 5.61
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT SUM(min_delay) \nFROM delays \nWHERE cause = 'person at track level' AND year = 2024;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            10947
+          ]
+        ],
+        "seconds": 6.53
+      }
+    },
+    "g11": {
+      "question": "How many delays in 2025 came from passenger alarms where nothing was wrong?",
+      "category": "glossary",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2025 AND cause = 'Passenger Alarm - Nothing Wrong';",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 6.33
+      },
+      "glossary": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2025 AND cause = 'passenger alarm, no problem found';",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            1424
+          ]
+        ],
+        "seconds": 6.22
+      }
+    },
+    "g12": {
+      "question": "How many incidents used a code that is missing from the TTC's code list?",
+      "category": "glossary",
+      "baseline": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE code_in_ttc_list = 0;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            2118
+          ]
+        ],
+        "seconds": 4.77
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE code_in_ttc_list = 0;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            2118
+          ]
+        ],
+        "seconds": 5.27
+      }
+    },
+    "g13": {
+      "question": "What was the average gap between trains during delays in 2025, in minutes?",
+      "category": "glossary",
+      "baseline": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT AVG(min_gap) AS average_gap\nFROM delays\nWHERE year = 2025 AND is_delay = 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            11.05717427157779
+          ]
+        ],
+        "seconds": 6.12
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT AVG(min_gap) AS average_gap\nFROM delays\nWHERE year = 2025 AND is_delay = 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            11.05717427157779
+          ]
+        ],
+        "seconds": 6.45
+      }
+    },
+    "g14": {
+      "question": "What is the full name of the line with the most delay minutes in 2025?",
+      "category": "glossary",
+      "baseline": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT T1.line_name, SUM(T1.min_delay) AS total_delay\nFROM delays AS T1\nWHERE T1.year = 2025\nGROUP BY T1.line_name\nORDER BY total_delay DESC\nLIMIT 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            "Line 1 Yonge-University",
+            40235
+          ]
+        ],
+        "seconds": 8.62
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT line_name FROM delays WHERE year = 2025 GROUP BY line_name ORDER BY SUM(min_delay) DESC LIMIT 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            "Line 1 Yonge-University"
+          ]
+        ],
+        "seconds": 6.62
+      }
+    },
+    "g15": {
+      "question": "On average, how many delays were there per day in 2025?",
+      "category": "glossary",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT AVG(min_delay) AS average_delays_per_day\nFROM delays\nWHERE year = 2025;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            2.749660022535649
+          ]
+        ],
+        "seconds": 6.05
+      },
+      "glossary": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT AVG(is_delay) FROM delays WHERE year = 2025;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0.3533822900881999
+          ]
+        ],
+        "seconds": 5.19
+      }
+    },
+    "v01": {
+      "question": "How many delays were at Bloor station in 2025?",
+      "category": "value_mapping",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE station = 'Bloor' AND year = 2025;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 5.39
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE station = 'BLOOR-YONGE' AND year = 2025 AND is_delay = 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            465
+          ]
+        ],
+        "seconds": 6.81
+      }
+    },
+    "v02": {
+      "question": "How many delays happened at Dundas station in 2024?",
+      "category": "value_mapping",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE station = 'Dundas' AND year = 2024;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 5.52
+      },
+      "glossary": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE station = 'DUNDAS' AND year = 2024 AND is_delay = 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 6.64
+      }
+    },
+    "v03": {
+      "question": "How many delays were at Eglinton West station in 2025?",
+      "category": "value_mapping",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE station = 'Eglinton West' AND year = 2025;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 5.61
+      },
+      "glossary": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE station = 'EGLETTON-WEST' AND year = 2025;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 6.08
+      }
+    },
+    "v04": {
+      "question": "How many delays were on the Bloor-Danforth line in 2025?",
+      "category": "value_mapping",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE line = 'Bloor-Danforth' AND year = 2025;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 5.73
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE line = '2' AND year = 2025 AND is_delay = 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            3685
+          ]
+        ],
+        "seconds": 6.41
+      }
+    },
+    "v05": {
+      "question": "How many delays were on the Sheppard line in 2024?",
+      "category": "value_mapping",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE line = 'Sheppard' AND year = 2024;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 5.58
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE line = '4' AND year = 2024 AND is_delay = 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            289
+          ]
+        ],
+        "seconds": 6.2
+      }
+    },
+    "v06": {
+      "question": "How many delays were there on the Scarborough RT in 2022?",
+      "category": "value_mapping",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE line = 'Scarborough RT' AND year = 2022;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 5.34
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE line = '3' AND year = 2022 AND is_delay = 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            533
+          ]
+        ],
+        "seconds": 6.58
+      }
+    },
+    "v07": {
+      "question": "How many delays were at Union station in 2025?",
+      "category": "value_mapping",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE station = 'Union' AND year = 2025;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 5.12
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE station = 'UNION' AND year = 2025 AND is_delay = 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            223
+          ]
+        ],
+        "seconds": 6.12
+      }
+    },
+    "v08": {
+      "question": "How many delays were at VMC in 2025?",
+      "category": "value_mapping",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE station = 'VMC' AND year = 2025;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 5.24
+      },
+      "glossary": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE station = 'VAUGHAN METROPOLITAN CENTRE' AND year = 2025;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            550
+          ]
+        ],
+        "seconds": 6.47
+      }
+    },
+    "v09": {
+      "question": "How many delays were at Queen's Park station in 2024?",
+      "category": "value_mapping",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE station = 'Queen''s Park' AND year = 2024;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 5.47
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE station = 'QUEENS PARK' AND year = 2024 AND is_delay = 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            90
+          ]
+        ],
+        "seconds": 6.33
+      }
+    },
+    "v10": {
+      "question": "How many delays were at Sheppard-Yonge on Line 4 in 2025?",
+      "category": "value_mapping",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE station = 'Sheppard-Yonge' AND line = '4' AND year = 2025;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 6.52
+      },
+      "glossary": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE station = 'SHEPPARD-YONGE' AND line = '4' AND year = 2025;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            315
+          ]
+        ],
+        "seconds": 7.03
+      }
+    },
+    "v11": {
+      "question": "How many delays were caused by door problems in 2025?",
+      "category": "value_mapping",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE cause = 'Door problem' AND year = 2025;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 5.5
+      },
+      "glossary": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE cause = 'doors' AND year = 2025;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            1790
+          ]
+        ],
+        "seconds": 5.73
+      }
+    },
+    "v12": {
+      "question": "How many delays were caused by signal problems in 2024?",
+      "category": "value_mapping",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE cause = 'Signal problem' AND year = 2024;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 5.28
+      },
+      "glossary": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE cause = 'signals & train control' AND year = 2024;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            1888
+          ]
+        ],
+        "seconds": 5.92
+      }
+    },
+    "v13": {
+      "question": "How many weather-related delays were there in 2025?",
+      "category": "value_mapping",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2025 AND cause LIKE '%weather%';",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            276
+          ]
+        ],
+        "seconds": 5.34
+      },
+      "glossary": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2025 AND cause = 'weather';",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            276
+          ]
+        ],
+        "seconds": 5.42
+      }
+    },
+    "v14": {
+      "question": "How many delays happened at Downsview station in 2019?",
+      "category": "value_mapping",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE station = 'Downsview' AND year = 2019;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 5.45
+      },
+      "glossary": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE station = 'SHEPPARD-YONGE' AND year = 2019 AND is_delay = 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            149
+          ]
+        ],
+        "seconds": 6.98
+      }
+    },
+    "v15": {
+      "question": "How many delays in 2025 were caused by staff shortages (no operator or collector available)?",
+      "category": "value_mapping",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2025 AND cause = 'Staff Shortage (No Operator or Collector Available)';",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            0
+          ]
+        ],
+        "seconds": 6.06
+      },
+      "glossary": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2025 AND cause = 'staffing';",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            2200
+          ]
+        ],
+        "seconds": 5.66
+      }
+    },
+    "t01": {
+      "question": "Which month number of 2025 had the most delays?",
+      "category": "time",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT month\nFROM delays\nWHERE year = 2025\nGROUP BY month\nORDER BY COUNT(*) DESC\nLIMIT 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            8
+          ]
+        ],
+        "seconds": 6.56
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT month FROM delays WHERE year = 2025 AND is_delay = 1 GROUP BY month ORDER BY SUM(min_delay) DESC LIMIT 1",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            2
+          ]
+        ],
+        "seconds": 7.3
+      }
+    },
+    "t02": {
+      "question": "How many delays were there in each year from 2018 to 2025?",
+      "category": "time",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT year, COUNT(*) AS delay_count\nFROM delays\nWHERE year BETWEEN 2018 AND 2025\nGROUP BY year;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            2018,
+            20737
+          ],
+          [
+            2019,
+            19222
+          ],
+          [
+            2020,
+            14782
+          ],
+          [
+            2021,
+            16370
+          ],
+          [
+            2022,
+            19895
+          ]
+        ],
+        "seconds": 6.5
+      },
+      "glossary": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT year, COUNT(*) AS delay_count\nFROM delays\nWHERE year BETWEEN 2018 AND 2025\nGROUP BY year;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            2018,
+            20737
+          ],
+          [
+            2019,
+            19222
+          ],
+          [
+            2020,
+            14782
+          ],
+          [
+            2021,
+            16370
+          ],
+          [
+            2022,
+            19895
+          ]
+        ],
+        "seconds": 6.95
+      }
+    },
+    "t03": {
+      "question": "Which hour of the day had the most delays in 2025?",
+      "category": "time",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT hour, COUNT(*) as delay_count\nFROM delays\nWHERE year = 2025\nGROUP BY hour\nORDER BY delay_count DESC\nLIMIT 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            22,
+            1514
+          ]
+        ],
+        "seconds": 7.11
+      },
+      "glossary": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT hour, SUM(min_delay) AS total_delay\nFROM delays\nWHERE year = 2025 AND is_delay = 1\nGROUP BY hour\nORDER BY total_delay DESC\nLIMIT 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            5,
+            4463
+          ]
+        ],
+        "seconds": 8.31
+      }
+    },
+    "t04": {
+      "question": "How many delays were there in the first quarter of 2026 (January to March)?",
+      "category": "time",
+      "baseline": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2026 AND month BETWEEN 1 AND 3 AND is_delay = 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            2577
+          ]
+        ],
+        "seconds": 6.31
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2026 AND month BETWEEN 1 AND 3 AND is_delay = 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            2577
+          ]
+        ],
+        "seconds": 6.59
+      }
+    },
+    "t05": {
+      "question": "Which date in 2025 had the most delays, and how many were there?",
+      "category": "time",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT date, COUNT(*) as delay_count\nFROM delays\nWHERE year = 2025\nGROUP BY date\nORDER BY delay_count DESC\nLIMIT 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            "2025-02-18",
+            144
+          ]
+        ],
+        "seconds": 7.23
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT date, COUNT(*) AS delay_count\nFROM delays\nWHERE year = 2025 AND is_delay = 1\nGROUP BY date\nORDER BY delay_count DESC\nLIMIT 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            "2025-02-18",
+            92
+          ]
+        ],
+        "seconds": 8.66
+      }
+    },
+    "t06": {
+      "question": "How many delays started between midnight and 1:59 a.m. in 2025?",
+      "category": "time",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2025 AND hour BETWEEN 0 AND 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            1816
+          ]
+        ],
+        "seconds": 5.62
+      },
+      "glossary": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE year = 2025 AND hour BETWEEN 0 AND 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            1816
+          ]
+        ],
+        "seconds": 6.06
+      }
+    },
+    "t07": {
+      "question": "By how many minutes did total delay time change from 2024 to 2025 (2025 minus 2024)?",
+      "category": "time",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT SUM(min_delay) AS total_delay_2024, SUM(min_delay) AS total_delay_2025\nFROM delays\nWHERE year = 2024\nUNION ALL\nSELECT SUM(min_delay) AS total_delay_2024, SUM(min_delay) AS total_delay_2025\nFROM delays\nWHERE year = 2025;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            74274,
+            74274
+          ],
+          [
+            70768,
+            70768
+          ]
+        ],
+        "seconds": 11.78
+      },
+      "glossary": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT SUM(min_delay) AS total_delay_2025, SUM(CASE WHEN year = 2024 THEN min_delay ELSE 0 END) AS total_delay_2024\nFROM delays\nWHERE year IN (2024, 2025);",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            145042,
+            74274
+          ]
+        ],
+        "seconds": 9.84
+      }
+    },
+    "t08": {
+      "question": "How many delays were there on Christmas Day 2024?",
+      "category": "time",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE date = '2024-12-25';",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            49
+          ]
+        ],
+        "seconds": 5.2
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT COUNT(*) FROM delays WHERE date = '2024-12-25' AND is_delay = 1;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            23
+          ]
+        ],
+        "seconds": 6.41
+      }
+    },
+    "t09": {
+      "question": "What were the top 3 stations by number of delays in 2025?",
+      "category": "time",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT station, COUNT(*) as delay_count\nFROM delays\nWHERE year = 2025\nGROUP BY station\nORDER BY delay_count DESC\nLIMIT 3;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            "BLOOR-YONGE",
+            1457
+          ],
+          [
+            "KENNEDY",
+            1042
+          ],
+          [
+            null,
+            1003
+          ]
+        ],
+        "seconds": 7.86
+      },
+      "glossary": {
+        "correct": true,
+        "note": "",
+        "sql": "SELECT station, COUNT(*) AS delay_count\nFROM delays\nWHERE year = 2025 AND is_delay = 1\nGROUP BY station\nORDER BY delay_count DESC\nLIMIT 3;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            "BLOOR-YONGE",
+            465
+          ],
+          [
+            "WILSON",
+            368
+          ],
+          [
+            "KIPLING",
+            364
+          ]
+        ],
+        "seconds": 9.08
+      }
+    },
+    "t10": {
+      "question": "On average, how many minutes of delay were there per day in October 2026?",
+      "category": "time",
+      "baseline": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT AVG(min_delay) AS average_delay\nFROM delays\nWHERE year = 2026 AND month = 10;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            1.8662811709432598
+          ]
+        ],
+        "seconds": 6.06
+      },
+      "glossary": {
+        "correct": false,
+        "note": "",
+        "sql": "SELECT AVG(min_delay) \nFROM delays \nWHERE year = 2026 AND month = 10;",
+        "error": null,
+        "attempts": 1,
+        "rows_preview": [
+          [
+            1.8662811709432598
+          ]
+        ],
+        "seconds": 6.17
+      }
+    }
+  },
+  "forecast_questions": {
+    "p01": {
+      "question": "How likely is a delay at Bloor-Yonge on a Monday at 8am?",
+      "baseline": {
+        "correct": true,
+        "kind": "predict",
+        "args": {
+          "place": "Bloor-Yonge",
+          "day": "Monday",
+          "hour": 8
+        },
+        "sql": null,
+        "resolved": {
+          "station": "BLOOR-YONGE",
+          "line": "1",
+          "day_type": "weekday",
+          "hour": 8
+        }
+      },
+      "glossary": {
+        "correct": true,
+        "kind": "predict",
+        "args": {
+          "place": "Bloor-Yonge",
+          "day": "Monday",
+          "hour": 8
+        },
+        "sql": null,
+        "resolved": {
+          "station": "BLOOR-YONGE",
+          "line": "1",
+          "day_type": "weekday",
+          "hour": 8
+        }
+      }
+    },
+    "p02": {
+      "question": "What are the chances of a delay somewhere on Line 2 on Saturday at 2pm?",
+      "baseline": {
+        "correct": true,
+        "kind": "predict",
+        "args": {
+          "place": "Line 2",
+          "day": "Saturday",
+          "hour": 14
+        },
+        "sql": null,
+        "resolved": {
+          "station": null,
+          "line": "2",
+          "day_type": "saturday",
+          "hour": 14
+        }
+      },
+      "glossary": {
+        "correct": true,
+        "kind": "predict",
+        "args": {
+          "place": "Line 2",
+          "day": "Saturday",
+          "hour": 14
+        },
+        "sql": null,
+        "resolved": {
+          "station": null,
+          "line": "2",
+          "day_type": "saturday",
+          "hour": 14
+        }
+      }
+    },
+    "p03": {
+      "question": "If I take the subway from Union on Friday at 5:30pm, how likely is a delay there?",
+      "baseline": {
+        "correct": true,
+        "kind": "predict",
+        "args": {
+          "place": "Union",
+          "day": "Friday",
+          "hour": 17
+        },
+        "sql": null,
+        "resolved": {
+          "station": "UNION",
+          "line": "1",
+          "day_type": "weekday",
+          "hour": 17
+        }
+      },
+      "glossary": {
+        "correct": true,
+        "kind": "predict",
+        "args": {
+          "place": "Union",
+          "day": "Friday",
+          "hour": 17
+        },
+        "sql": null,
+        "resolved": {
+          "station": "UNION",
+          "line": "1",
+          "day_type": "weekday",
+          "hour": 17
+        }
+      }
+    },
+    "p04": {
+      "question": "What's the chance of a delay at Dundas station on a Sunday at 11pm?",
+      "baseline": {
+        "correct": true,
+        "kind": "predict",
+        "args": {
+          "place": "Dundas",
+          "day": "Sunday",
+          "hour": 23
+        },
+        "sql": null,
+        "resolved": {
+          "station": "TMU",
+          "line": "1",
+          "day_type": "sunday",
+          "hour": 23
+        }
+      },
+      "glossary": {
+        "correct": true,
+        "kind": "predict",
+        "args": {
+          "place": "Dundas",
+          "day": "Sunday",
+          "hour": 23
+        },
+        "sql": null,
+        "resolved": {
+          "station": "TMU",
+          "line": "1",
+          "day_type": "sunday",
+          "hour": 23
+        }
+      }
+    },
+    "p05": {
+      "question": "How likely is a delay on the Sheppard line on a weekday at 7am?",
+      "baseline": {
+        "correct": false,
+        "kind": "predict",
+        "args": {
+          "place": "Sheppard",
+          "day": "weekday",
+          "hour": 7
+        },
+        "sql": null,
+        "resolved": {
+          "station": "SHEPPARD-YONGE",
+          "line": "1",
+          "day_type": "weekday",
+          "hour": 7
+        }
+      },
+      "glossary": {
+        "correct": false,
+        "kind": "predict",
+        "args": {
+          "place": "Sheppard",
+          "day": "weekday",
+          "hour": 7
+        },
+        "sql": null,
+        "resolved": {
+          "station": "SHEPPARD-YONGE",
+          "line": "1",
+          "day_type": "weekday",
+          "hour": 7
+        }
+      }
+    },
+    "p06": {
+      "question": "What is the probability of a delay at Kipling on a Tuesday at 6pm?",
+      "baseline": {
+        "correct": true,
+        "kind": "predict",
+        "args": {
+          "place": "Kipling",
+          "day": "Tuesday",
+          "hour": 18
+        },
+        "sql": null,
+        "resolved": {
+          "station": "KIPLING",
+          "line": "2",
+          "day_type": "weekday",
+          "hour": 18
+        }
+      },
+      "glossary": {
+        "correct": true,
+        "kind": "predict",
+        "args": {
+          "place": "Kipling",
+          "day": "Tuesday",
+          "hour": 18
+        },
+        "sql": null,
+        "resolved": {
+          "station": "KIPLING",
+          "line": "2",
+          "day_type": "weekday",
+          "hour": 18
+        }
+      }
+    },
+    "p07": {
+      "question": "Is a delay likely at Eglinton West on Saturday at noon?",
+      "baseline": {
+        "correct": true,
+        "kind": "predict",
+        "args": {
+          "place": "Eglinton West",
+          "day": "Saturday",
+          "hour": 12
+        },
+        "sql": null,
+        "resolved": {
+          "station": "CEDARVALE",
+          "line": "1",
+          "day_type": "saturday",
+          "hour": 12
+        }
+      },
+      "glossary": {
+        "correct": true,
+        "kind": "predict",
+        "args": {
+          "place": "Eglinton West",
+          "day": "Saturday",
+          "hour": 12
+        },
+        "sql": null,
+        "resolved": {
+          "station": "CEDARVALE",
+          "line": "1",
+          "day_type": "saturday",
+          "hour": 12
+        }
+      }
+    },
+    "p08": {
+      "question": "What's the risk of a delay on the Yonge-University line on Wednesday at 9am?",
+      "baseline": {
+        "correct": true,
+        "kind": "predict",
+        "args": {
+          "place": "Yonge-University",
+          "day": "Wednesday",
+          "hour": 9
+        },
+        "sql": null,
+        "resolved": {
+          "station": null,
+          "line": "1",
+          "day_type": "weekday",
+          "hour": 9
+        }
+      },
+      "glossary": {
+        "correct": true,
+        "kind": "predict",
+        "args": {
+          "place": "Yonge-University",
+          "day": "Wednesday",
+          "hour": 9
+        },
+        "sql": null,
+        "resolved": {
+          "station": null,
+          "line": "1",
+          "day_type": "weekday",
+          "hour": 9
+        }
+      }
+    },
+    "p09": {
+      "question": "How likely is a delay at Finch at 8am on a weekday?",
+      "baseline": {
+        "correct": true,
+        "kind": "predict",
+        "args": {
+          "place": "Finch",
+          "day": "weekday",
+          "hour": 8
+        },
+        "sql": null,
+        "resolved": {
+          "station": "FINCH",
+          "line": "1",
+          "day_type": "weekday",
+          "hour": 8
+        }
+      },
+      "glossary": {
+        "correct": true,
+        "kind": "predict",
+        "args": {
+          "place": "Finch",
+          "day": "weekday",
+          "hour": 8
+        },
+        "sql": null,
+        "resolved": {
+          "station": "FINCH",
+          "line": "1",
+          "day_type": "weekday",
+          "hour": 8
+        }
+      }
+    },
+    "p10": {
+      "question": "How likely is a delay at Kennedy station on a Sunday at 10am?",
+      "baseline": {
+        "correct": true,
+        "kind": "predict",
+        "args": {
+          "place": "Kennedy",
+          "day": "Sunday",
+          "hour": 10
+        },
+        "sql": null,
+        "resolved": {
+          "station": "KENNEDY",
+          "line": "2",
+          "day_type": "sunday",
+          "hour": 10
+        }
+      },
+      "glossary": {
+        "correct": true,
+        "kind": "predict",
+        "args": {
+          "place": "Kennedy",
+          "day": "Sunday",
+          "hour": 10
+        },
+        "sql": null,
+        "resolved": {
+          "station": "KENNEDY",
+          "line": "2",
+          "day_type": "sunday",
+          "hour": 10
+        }
+      }
+    }
+  }
+}

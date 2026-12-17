@@ -1,0 +1,44 @@
+# The agreed meaning of the words riders use, and how each one is stored.
+terms:
+  - term: incident
+    definition: Any logged row in delays, whether or not it delayed service.
+    sql: COUNT(*) FROM delays
+  - term: delay / delays
+    definition: An incident that delayed service by at least one minute. Count delays, not incidents, unless the question says incidents.
+    sql: WHERE is_delay = 1  (same as min_delay > 0)
+  - term: delay minutes / time lost / total delay
+    definition: Sum of minutes of delay.
+    sql: SUM(min_delay)
+  - term: average delay / average length of a delay
+    definition: Average minutes per delay, counting only incidents that caused a delay.
+    sql: AVG(min_delay) WHERE is_delay = 1
+  - term: gap
+    definition: min_gap is the time between trains, not the delay. Use it only when the question asks about gaps or waits between trains.
+  - term: worst station / worst line
+    definition: The one with the most total delay minutes, unless the question asks for the most delays (a count).
+    sql: ORDER BY SUM(min_delay) DESC
+  - term: per day (average)
+    definition: Divide by the number of calendar days in the period (365 for 2025, 31 for October), not by the number of days that had a delay.
+  - term: rush hour
+    definition: Weekdays, 7:00-9:59 and 16:00-18:59.
+    sql: is_weekend = 0 AND hour IN (7, 8, 9, 16, 17, 18)
+  - term: weekend
+    definition: Saturday and Sunday.
+    sql: is_weekend = 1
+  - term: lines
+    definition: "Line 1 = Yonge-University (YU, 'the Yonge line'), Line 2 = Bloor-Danforth (BD), Line 3 = Scarborough RT (SRT, closed 2023-07-24), Line 4 = Sheppard (SHP). Stored as line = '1', '2', '3', '4'; line_name holds the full name."
+    sql: line = '2'
+  - term: station names and old names
+    definition: "Stations are stored once, in capitals, in delays.station. Bloor, Yonge and Bloor-Yonge are all 'BLOOR-YONGE'. Dundas station was renamed TMU and is stored as 'TMU' (Dundas West is a different station, 'DUNDAS WEST'). Eglinton West was renamed Cedarvale and is stored as 'CEDARVALE'. Downsview was the old name of 'SHEPPARD WEST' (Downsview Park is a different station, 'DOWNSVIEW PARK'). Sheppard station is 'SHEPPARD-YONGE'. VMC is 'VAUGHAN METROPOLITAN CENTRE'. Queen's Park is 'QUEENS PARK'. North York Centre is 'NORTH YORK CENTRE'. Use station = '...' exactly; never group by station_raw."
+    sql: station = 'BLOOR-YONGE'
+  - term: causes
+    definition: "Use the cause column. Values: 'passenger injured or ill' (medical emergencies), 'disorderly, assault or police', 'passenger alarm, no problem found' (alarm pulled, nothing wrong), 'person at track level' (people on the tracks), 'doors', 'signals & train control' (signal problems), 'track & power', 'train equipment', 'staffing' (no operator or collector available), 'operator error', 'weather', 'fire or smoke', 'unsanitary vehicle', 'planned closure', 'other', 'other / not in TTC code list'."
+    sql: cause = 'doors'
+  - term: disorderly patrons
+    definition: The TTC code SUDP (DISORDERLY PATRON) only. The broader cause group 'disorderly, assault or police' also includes assaults, robberies and police holds.
+    sql: code = 'SUDP'
+  - term: codes missing from the TTC list
+    definition: Codes used in the logs that do not appear in the TTC's published code list.
+    sql: code_in_ttc_list = 0
+  - term: months and years
+    definition: "Use the year and month columns. 2026 has data for January to October only. Months are numbers 1-12."

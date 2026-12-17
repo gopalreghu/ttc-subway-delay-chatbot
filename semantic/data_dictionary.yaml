@@ -1,0 +1,43 @@
+# What each table and column means. Shown to the model only in the "glossary" condition.
+tables:
+  delays:
+    grain: one row per incident the TTC logged on the subway (2018-01-01 to 2026-10-31). Many incidents caused no delay.
+    columns:
+      incident_id: unique row id
+      date: date of the incident, text 'YYYY-MM-DD'
+      ts: date and time the incident started, text 'YYYY-MM-DD HH:MM'
+      year: calendar year (2026 covers January to October only)
+      month: month number 1-12
+      day_of_week: Monday ... Sunday
+      is_weekend: 1 on Saturday and Sunday, else 0
+      hour: hour of day the incident started, 0-23
+      station: canonical station name in capitals, e.g. 'BLOOR-YONGE', 'UNION', 'TMU'. NULL for line-wide, yard or unknown locations.
+      station_raw: the location exactly as typed by the TTC (messy, do not group by it)
+      location_type: "'station', 'between stations' (station = first station named), 'line-wide', 'yard/facility' or 'unknown'"
+      line: "'1', '2', '3', '4', or 'multi' (more than one line)"
+      line_name: "'Line 1 Yonge-University', 'Line 2 Bloor-Danforth', 'Line 3 Scarborough RT', 'Line 4 Sheppard', 'more than one line'"
+      line_raw: the line field as typed by the TTC
+      bound: direction of the train, 'N', 'S', 'E' or 'W' (NULL if not recorded)
+      code: TTC delay code, e.g. 'SUDP'
+      code_description: the TTC's description of the code, in capitals (NULL if the code is missing from the TTC's list)
+      code_in_ttc_list: 1 if the code appears in the TTC's published code list, else 0
+      code_group: the TTC's code family from the first two letters (train equipment, miscellaneous, track/signals/stations, security, operations & staff)
+      cause: rider-friendly cause group (see the glossary for the values)
+      min_delay: minutes of delay to service caused by the incident (0 = no delay)
+      min_gap: minutes between trains at that point (headway), NOT the delay
+      is_delay: 1 if min_delay > 0, else 0
+      vehicle: train number (0 if none)
+  stations:
+    grain: one row per station and line it serves (interchange stations appear once per line)
+    columns:
+      station: canonical station name, same spelling as delays.station
+      line: "'1', '2', '3' or '4'"
+      line_name: full line name
+      closed: date the station closed, if it did (Line 3 closed on 2023-07-24)
+  codes:
+    grain: one row per delay code
+    columns:
+      code: TTC delay code
+      description: the TTC's description (NULL for codes the TTC's list does not include)
+      cause: rider-friendly cause group
+      code_group: TTC code family

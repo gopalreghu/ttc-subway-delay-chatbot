@@ -1,0 +1,590 @@
+{
+  "b01": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        191104
+      ]
+    ],
+    "ordered": false
+  },
+  "b02": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        26467
+      ]
+    ],
+    "ordered": false
+  },
+  "b03": {
+    "columns": [
+      "MAX(min_delay)"
+    ],
+    "rows": [
+      [
+        900
+      ]
+    ],
+    "ordered": false
+  },
+  "b04": {
+    "columns": [
+      "COUNT(DISTINCT code)"
+    ],
+    "rows": [
+      [
+        223
+      ]
+    ],
+    "ordered": false
+  },
+  "b05": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        28671
+      ]
+    ],
+    "ordered": false
+  },
+  "b06": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        33473
+      ]
+    ],
+    "ordered": false
+  },
+  "b07": {
+    "columns": [
+      "MAX(date)"
+    ],
+    "rows": [
+      [
+        "2026-10-31"
+      ]
+    ],
+    "ordered": false
+  },
+  "b08": {
+    "columns": [
+      "COUNT(DISTINCT station)"
+    ],
+    "rows": [
+      [
+        75
+      ]
+    ],
+    "ordered": false
+  },
+  "b09": {
+    "columns": [
+      "day_of_week"
+    ],
+    "rows": [
+      [
+        "Thursday"
+      ]
+    ],
+    "ordered": true
+  },
+  "b10": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        10902
+      ]
+    ],
+    "ordered": false
+  },
+  "g01": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        9095
+      ]
+    ],
+    "ordered": false
+  },
+  "g02": {
+    "columns": [
+      "SUM(min_delay)"
+    ],
+    "rows": [
+      [
+        74274
+      ]
+    ],
+    "ordered": false
+  },
+  "g03": {
+    "columns": [
+      "AVG(min_delay)"
+    ],
+    "rows": [
+      [
+        7.780978559648158
+      ]
+    ],
+    "ordered": false
+  },
+  "g04": {
+    "columns": [
+      "100.0 * SUM(CASE WHEN is_delay = 0 THEN 1 ELSE 0 END) / COUNT(*)"
+    ],
+    "rows": [
+      [
+        64.66177099118
+      ]
+    ],
+    "ordered": false
+  },
+  "g05": {
+    "columns": [
+      "station"
+    ],
+    "rows": [
+      [
+        "BLOOR-YONGE"
+      ]
+    ],
+    "ordered": true
+  },
+  "g06": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        2381
+      ]
+    ],
+    "ordered": false
+  },
+  "g07": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        2174
+      ]
+    ],
+    "ordered": false
+  },
+  "g08": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        1157
+      ]
+    ],
+    "ordered": false
+  },
+  "g09": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        1031
+      ]
+    ],
+    "ordered": false
+  },
+  "g10": {
+    "columns": [
+      "SUM(min_delay)"
+    ],
+    "rows": [
+      [
+        10947
+      ]
+    ],
+    "ordered": false
+  },
+  "g11": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        767
+      ]
+    ],
+    "ordered": false
+  },
+  "g12": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        2118
+      ]
+    ],
+    "ordered": false
+  },
+  "g13": {
+    "columns": [
+      "AVG(min_gap)"
+    ],
+    "rows": [
+      [
+        11.05717427157779
+      ]
+    ],
+    "ordered": false
+  },
+  "g14": {
+    "columns": [
+      "line_name"
+    ],
+    "rows": [
+      [
+        "Line 1 Yonge-University"
+      ]
+    ],
+    "ordered": true
+  },
+  "g15": {
+    "columns": [
+      "COUNT(*) / 365.0"
+    ],
+    "rows": [
+      [
+        24.91780821917808
+      ]
+    ],
+    "ordered": false
+  },
+  "v01": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        465
+      ]
+    ],
+    "ordered": false
+  },
+  "v02": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        202
+      ]
+    ],
+    "ordered": false
+  },
+  "v03": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        104
+      ]
+    ],
+    "ordered": false
+  },
+  "v04": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        3685
+      ]
+    ],
+    "ordered": false
+  },
+  "v05": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        289
+      ]
+    ],
+    "ordered": false
+  },
+  "v06": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        533
+      ]
+    ],
+    "ordered": false
+  },
+  "v07": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        223
+      ]
+    ],
+    "ordered": false
+  },
+  "v08": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        191
+      ]
+    ],
+    "ordered": false
+  },
+  "v09": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        90
+      ]
+    ],
+    "ordered": false
+  },
+  "v10": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        124
+      ]
+    ],
+    "ordered": false
+  },
+  "v11": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        1058
+      ]
+    ],
+    "ordered": false
+  },
+  "v12": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        718
+      ]
+    ],
+    "ordered": false
+  },
+  "v13": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        209
+      ]
+    ],
+    "ordered": false
+  },
+  "v14": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        219
+      ]
+    ],
+    "ordered": false
+  },
+  "v15": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        173
+      ]
+    ],
+    "ordered": false
+  },
+  "t01": {
+    "columns": [
+      "month"
+    ],
+    "rows": [
+      [
+        2
+      ]
+    ],
+    "ordered": true
+  },
+  "t02": {
+    "columns": [
+      "year",
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        2018,
+        7168
+      ],
+      [
+        2019,
+        6795
+      ],
+      [
+        2020,
+        6882
+      ],
+      [
+        2021,
+        7379
+      ],
+      [
+        2022,
+        8976
+      ],
+      [
+        2023,
+        8236
+      ],
+      [
+        2024,
+        9394
+      ],
+      [
+        2025,
+        9095
+      ]
+    ],
+    "ordered": false
+  },
+  "t03": {
+    "columns": [
+      "hour"
+    ],
+    "rows": [
+      [
+        6
+      ]
+    ],
+    "ordered": true
+  },
+  "t04": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        2577
+      ]
+    ],
+    "ordered": false
+  },
+  "t05": {
+    "columns": [
+      "date",
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        "2025-02-18",
+        92
+      ]
+    ],
+    "ordered": true
+  },
+  "t06": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        519
+      ]
+    ],
+    "ordered": false
+  },
+  "t07": {
+    "columns": [
+      "SUM(CASE WHEN year = 2025 THEN min_delay ELSE 0 END) - SUM(CASE WHEN year = 2024 THEN min_delay ELSE 0 END)"
+    ],
+    "rows": [
+      [
+        -3506
+      ]
+    ],
+    "ordered": false
+  },
+  "t08": {
+    "columns": [
+      "COUNT(*)"
+    ],
+    "rows": [
+      [
+        23
+      ]
+    ],
+    "ordered": false
+  },
+  "t09": {
+    "columns": [
+      "station"
+    ],
+    "rows": [
+      [
+        "BLOOR-YONGE"
+      ],
+      [
+        "WILSON"
+      ],
+      [
+        "KIPLING"
+      ]
+    ],
+    "ordered": true
+  },
+  "t10": {
+    "columns": [
+      "SUM(min_delay) / 31.0"
+    ],
+    "rows": [
+      [
+        166.58064516129033
+      ]
+    ],
+    "ordered": false
+  }
+}

@@ -1,0 +1,216 @@
+# 50 plain-English questions about past delays, each with a hand-written gold SQL answer.
+# gold_answers.json is generated from these queries (python -m ttc gold), never typed by hand.
+# category:
+#   basic          - answerable from table and column names alone
+#   glossary       - needs a definition (delay vs incident, worst = minutes, rush hour, per day ...)
+#   value_mapping  - needs to know how values are stored (renamed stations, line codes, cause groups)
+#   time           - dates, months, hours
+# ordered: true means row order is part of the answer (top-N lists).
+questions:
+- id: b01
+  category: basic
+  question: How many incidents are in the data?
+  sql: SELECT COUNT(*) FROM delays
+- id: b02
+  category: basic
+  question: How many incidents were logged in 2024?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2024
+- id: b03
+  category: basic
+  question: What is the longest single delay in minutes?
+  sql: SELECT MAX(min_delay) FROM delays
+- id: b04
+  category: basic
+  question: How many distinct delay codes appear in the data?
+  sql: SELECT COUNT(DISTINCT code) FROM delays
+- id: b05
+  category: basic
+  question: How many incidents were logged on Mondays?
+  sql: SELECT COUNT(*) FROM delays WHERE day_of_week = 'Monday'
+- id: b06
+  category: basic
+  question: How many incidents involved northbound trains?
+  sql: SELECT COUNT(*) FROM delays WHERE bound = 'N'
+- id: b07
+  category: basic
+  question: What is the latest date in the data?
+  sql: SELECT MAX(date) FROM delays
+- id: b08
+  category: basic
+  question: How many different stations are in the stations table?
+  sql: SELECT COUNT(DISTINCT station) FROM stations
+- id: b09
+  category: basic
+  question: Which day of the week has the most incidents?
+  sql: SELECT day_of_week FROM delays GROUP BY day_of_week ORDER BY COUNT(*) DESC LIMIT 1
+  ordered: true
+- id: b10
+  category: basic
+  question: How many incidents started in the 8 a.m. hour (8:00-8:59)?
+  sql: SELECT COUNT(*) FROM delays WHERE hour = 8
+- id: g01
+  category: glossary
+  question: How many delays were there in 2025?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2025 AND is_delay = 1
+- id: g02
+  category: glossary
+  question: How many minutes of delay did the subway have in 2024?
+  sql: SELECT SUM(min_delay) FROM delays WHERE year = 2024
+- id: g03
+  category: glossary
+  question: What was the average length of a delay in 2025, in minutes?
+  sql: SELECT AVG(min_delay) FROM delays WHERE year = 2025 AND is_delay = 1
+- id: g04
+  category: glossary
+  question: What percentage of incidents in 2025 caused no delay?
+  sql: SELECT 100.0 * SUM(CASE WHEN is_delay = 0 THEN 1 ELSE 0 END) / COUNT(*) FROM delays WHERE year = 2025
+- id: g05
+  category: glossary
+  question: Which station was the worst for delays in 2025?
+  sql: SELECT station FROM delays WHERE year = 2025 AND station IS NOT NULL GROUP BY station ORDER BY SUM(min_delay) DESC LIMIT 1
+  ordered: true
+- id: g06
+  category: glossary
+  question: How many delays happened during rush hour in 2025?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2025 AND is_delay = 1 AND is_weekend = 0 AND hour IN (7, 8, 9, 16, 17, 18)
+- id: g07
+  category: glossary
+  question: How many delays were there on weekends in 2024?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2024 AND is_delay = 1 AND is_weekend = 1
+- id: g08
+  category: glossary
+  question: How many delays were caused by disorderly patrons in 2025?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2025 AND is_delay = 1 AND code = 'SUDP'
+- id: g09
+  category: glossary
+  question: How many delays in 2025 were medical emergencies?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2025 AND is_delay = 1 AND cause = 'passenger injured or ill'
+- id: g10
+  category: glossary
+  question: How many minutes of delay did people on the tracks cause in 2024?
+  sql: SELECT SUM(min_delay) FROM delays WHERE year = 2024 AND cause = 'person at track level'
+- id: g11
+  category: glossary
+  question: How many delays in 2025 came from passenger alarms where nothing was wrong?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2025 AND is_delay = 1 AND cause = 'passenger alarm, no problem found'
+- id: g12
+  category: glossary
+  question: How many incidents used a code that is missing from the TTC's code list?
+  sql: SELECT COUNT(*) FROM delays WHERE code_in_ttc_list = 0
+- id: g13
+  category: glossary
+  question: What was the average gap between trains during delays in 2025, in minutes?
+  sql: SELECT AVG(min_gap) FROM delays WHERE year = 2025 AND is_delay = 1
+- id: g14
+  category: glossary
+  question: What is the full name of the line with the most delay minutes in 2025?
+  sql: SELECT line_name FROM delays WHERE year = 2025 AND line IN ('1','2','3','4') GROUP BY line_name ORDER BY SUM(min_delay) DESC LIMIT 1
+  ordered: true
+- id: g15
+  category: glossary
+  question: On average, how many delays were there per day in 2025?
+  sql: SELECT COUNT(*) / 365.0 FROM delays WHERE year = 2025 AND is_delay = 1
+- id: v01
+  category: value_mapping
+  question: How many delays were at Bloor station in 2025?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2025 AND is_delay = 1 AND station = 'BLOOR-YONGE'
+- id: v02
+  category: value_mapping
+  question: How many delays happened at Dundas station in 2024?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2024 AND is_delay = 1 AND station = 'TMU'
+- id: v03
+  category: value_mapping
+  question: How many delays were at Eglinton West station in 2025?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2025 AND is_delay = 1 AND station = 'CEDARVALE'
+- id: v04
+  category: value_mapping
+  question: How many delays were on the Bloor-Danforth line in 2025?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2025 AND is_delay = 1 AND line = '2'
+- id: v05
+  category: value_mapping
+  question: How many delays were on the Sheppard line in 2024?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2024 AND is_delay = 1 AND line = '4'
+- id: v06
+  category: value_mapping
+  question: How many delays were there on the Scarborough RT in 2022?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2022 AND is_delay = 1 AND line = '3'
+- id: v07
+  category: value_mapping
+  question: How many delays were at Union station in 2025?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2025 AND is_delay = 1 AND station = 'UNION'
+- id: v08
+  category: value_mapping
+  question: How many delays were at VMC in 2025?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2025 AND is_delay = 1 AND station = 'VAUGHAN METROPOLITAN CENTRE'
+- id: v09
+  category: value_mapping
+  question: How many delays were at Queen's Park station in 2024?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2024 AND is_delay = 1 AND station = 'QUEENS PARK'
+- id: v10
+  category: value_mapping
+  question: How many delays were at Sheppard-Yonge on Line 4 in 2025?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2025 AND is_delay = 1 AND station = 'SHEPPARD-YONGE' AND line = '4'
+- id: v11
+  category: value_mapping
+  question: How many delays were caused by door problems in 2025?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2025 AND is_delay = 1 AND cause = 'doors'
+- id: v12
+  category: value_mapping
+  question: How many delays were caused by signal problems in 2024?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2024 AND is_delay = 1 AND cause = 'signals & train control'
+- id: v13
+  category: value_mapping
+  question: How many weather-related delays were there in 2025?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2025 AND is_delay = 1 AND cause = 'weather'
+- id: v14
+  category: value_mapping
+  question: How many delays happened at Downsview station in 2019?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2019 AND is_delay = 1 AND station = 'SHEPPARD WEST'
+- id: v15
+  category: value_mapping
+  question: How many delays in 2025 were caused by staff shortages (no operator or collector available)?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2025 AND is_delay = 1 AND cause = 'staffing'
+- id: t01
+  category: time
+  question: Which month number of 2025 had the most delays?
+  sql: SELECT month FROM delays WHERE year = 2025 AND is_delay = 1 GROUP BY month ORDER BY COUNT(*) DESC LIMIT 1
+  ordered: true
+- id: t02
+  category: time
+  question: How many delays were there in each year from 2018 to 2025?
+  sql: SELECT year, COUNT(*) FROM delays WHERE is_delay = 1 AND year BETWEEN 2018 AND 2025 GROUP BY year
+- id: t03
+  category: time
+  question: Which hour of the day had the most delays in 2025?
+  sql: SELECT hour FROM delays WHERE year = 2025 AND is_delay = 1 GROUP BY hour ORDER BY COUNT(*) DESC LIMIT 1
+  ordered: true
+- id: t04
+  category: time
+  question: How many delays were there in the first quarter of 2026 (January to March)?
+  sql: SELECT COUNT(*) FROM delays WHERE is_delay = 1 AND date BETWEEN '2026-01-01' AND '2026-03-31'
+- id: t05
+  category: time
+  question: Which date in 2025 had the most delays, and how many were there?
+  sql: SELECT date, COUNT(*) FROM delays WHERE year = 2025 AND is_delay = 1 GROUP BY date ORDER BY COUNT(*) DESC LIMIT 1
+  ordered: true
+- id: t06
+  category: time
+  question: How many delays started between midnight and 1:59 a.m. in 2025?
+  sql: SELECT COUNT(*) FROM delays WHERE year = 2025 AND is_delay = 1 AND hour IN (0, 1)
+- id: t07
+  category: time
+  question: By how many minutes did total delay time change from 2024 to 2025 (2025 minus 2024)?
+  sql: SELECT SUM(CASE WHEN year = 2025 THEN min_delay ELSE 0 END) - SUM(CASE WHEN year = 2024 THEN min_delay ELSE 0 END) FROM delays
+- id: t08
+  category: time
+  question: How many delays were there on Christmas Day 2024?
+  sql: SELECT COUNT(*) FROM delays WHERE date = '2024-12-25' AND is_delay = 1
+- id: t09
+  category: time
+  question: What were the top 3 stations by number of delays in 2025?
+  sql: SELECT station FROM delays WHERE year = 2025 AND is_delay = 1 AND station IS NOT NULL GROUP BY station ORDER BY COUNT(*) DESC LIMIT 3
+  ordered: true
+- id: t10
+  category: time
+  question: On average, how many minutes of delay were there per day in October 2026?
+  sql: SELECT SUM(min_delay) / 31.0 FROM delays WHERE year = 2026 AND month = 10

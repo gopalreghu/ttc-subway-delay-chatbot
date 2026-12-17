@@ -1,0 +1,104 @@
+{
+  "data_quality": {
+    "rows": 191104,
+    "date_range": [
+      "2018-01-01",
+      "2026-10-31"
+    ],
+    "rows_with_a_station": 182233,
+    "share_with_a_station_pct": 95.4,
+    "location_types": {
+      "station": 179411,
+      "line-wide": 6709,
+      "between stations": 2822,
+      "yard/facility": 1934,
+      "unknown": 228
+    },
+    "raw_station_spellings": 2138,
+    "canonical_stations": 75,
+    "rows_with_code_missing_from_ttc_list": 2118,
+    "codes_missing_from_ttc_list": 19,
+    "rows_with_line": 190711,
+    "delays_over_0_min": 72126
+  },
+  "station_model": {
+    "train": [
+      "2023-08-01",
+      "2025-10-31"
+    ],
+    "test": [
+      "2025-11-01",
+      "2026-10-31"
+    ],
+    "best_prior_strength": 640,
+    "stations": 70,
+    "test_hours": 511000,
+    "test_base_rate_pct": 1.78,
+    "scores": [
+      {
+        "model": "global",
+        "test_logloss": 0.08963,
+        "test_brier": 0.01753,
+        "logloss_skill_vs_global_pct": 0.0
+      },
+      {
+        "model": "station",
+        "test_logloss": 0.08602,
+        "test_brier": 0.01737,
+        "logloss_skill_vs_global_pct": 4.02333
+      },
+      {
+        "model": "hour",
+        "test_logloss": 0.08603,
+        "test_brier": 0.01735,
+        "logloss_skill_vs_global_pct": 4.01264
+      },
+      {
+        "model": "shrunk",
+        "test_logloss": 0.0854,
+        "test_brier": 0.01733,
+        "logloss_skill_vs_global_pct": 4.72484
+      },
+      {
+        "model": "gbm",
+        "test_logloss": 0.08529,
+        "test_brier": 0.01733,
+        "logloss_skill_vs_global_pct": 4.84442
+      }
+    ]
+  },
+  "line_model": {
+    "test_base_rate_pct": 30.48,
+    "test_hours": 21900,
+    "scores": [
+      {
+        "model": "global",
+        "test_logloss": 0.61674,
+        "test_brier": 0.21266,
+        "logloss_skill_vs_global_pct": 0.0
+      },
+      {
+        "model": "line",
+        "test_logloss": 0.51998,
+        "test_brier": 0.17896,
+        "logloss_skill_vs_global_pct": 15.68798
+      },
+      {
+        "model": "line x hour",
+        "test_logloss": 0.51523,
+        "test_brier": 0.1768,
+        "logloss_skill_vs_global_pct": 16.45863
+      },
+      {
+        "model": "line x day type x hour",
+        "test_logloss": 0.50987,
+        "test_brier": 0.17425,
+        "logloss_skill_vs_global_pct": 17.32743
+      }
+    ]
+  },
+  "delays_per_day": {
+    "train": 24.48,
+    "test": 27.06
+  }
+}

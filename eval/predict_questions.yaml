@@ -1,0 +1,73 @@
+# Forecast questions: the bot should call the prediction tool, not SQL.
+# Graded on the station (or line), day type and hour it resolves to.
+questions:
+- id: p01
+  question: How likely is a delay at Bloor-Yonge on a Monday at 8am?
+  expected:
+    station: BLOOR-YONGE
+    line: null
+    day_type: weekday
+    hour: 8
+- id: p02
+  question: What are the chances of a delay somewhere on Line 2 on Saturday at 2pm?
+  expected:
+    station: null
+    line: '2'
+    day_type: saturday
+    hour: 14
+- id: p03
+  question: If I take the subway from Union on Friday at 5:30pm, how likely is a delay there?
+  expected:
+    station: UNION
+    line: null
+    day_type: weekday
+    hour: 17
+- id: p04
+  question: What's the chance of a delay at Dundas station on a Sunday at 11pm?
+  expected:
+    station: TMU
+    line: null
+    day_type: sunday
+    hour: 23
+- id: p05
+  question: How likely is a delay on the Sheppard line on a weekday at 7am?
+  expected:
+    station: null
+    line: '4'
+    day_type: weekday
+    hour: 7
+- id: p06
+  question: What is the probability of a delay at Kipling on a Tuesday at 6pm?
+  expected:
+    station: KIPLING
+    line: null
+    day_type: weekday
+    hour: 18
+- id: p07
+  question: Is a delay likely at Eglinton West on Saturday at noon?
+  expected:
+    station: CEDARVALE
+    line: null
+    day_type: saturday
+    hour: 12
+- id: p08
+  question: What's the risk of a delay on the Yonge-University line on Wednesday at 9am?
+  expected:
+    station: null
+    line: '1'
+    day_type: weekday
+    hour: 9
+- id: p09
+  question: How likely is a delay at Finch at 8am on a weekday?
+  expected:
+    station: FINCH
+    line: null
+    day_type: weekday
+    hour: 8
+- id: p10
+  question: How likely is a delay at Kennedy station on a Sunday at 10am?
+  expected:
+    station: KENNEDY
+    line: null
+    day_type: sunday
+    hour: 10
